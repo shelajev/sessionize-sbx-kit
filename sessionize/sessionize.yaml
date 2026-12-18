@@ -4,7 +4,7 @@ kind: mixin
 displayName: Sessionize talk fit
 description: Adapt an existing talk to one call for speakers. Leave sign-in and submission to the speaker.
 licenses: [Apache-2.0]
-version: "0.1.0"
+version: "0.1.1"
 requires:
   - chromium
   - chrome-devtools-mcp

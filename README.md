@@ -10,7 +10,7 @@ You'll need [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) with Displ
 sbx create codex --name sessionize-review --display --skills off \
   --kit docker.io/olegselajev241/sbx-chromium-display:2.1.1 \
   --kit docker.io/olegselajev241/sbx-google-signin:0.2.1 \
-  --kit docker.io/olegselajev241/sbx-sessionize:0.1.0
+  --kit docker.io/olegselajev241/sbx-sessionize:0.1.1
 
 sbx run --name sessionize-review
 ```
