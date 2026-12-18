@@ -4,22 +4,40 @@ Which talks appear on your speaker profile? Have you already written a proposal 
 
 ## Start Sessionize in Docker Sandboxes
 
-You'll need [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) with Display support and access to Codex. Run these commands in a terminal. The first creates a sandbox with its own Chromium profile and no project directory mounted. The second starts Codex in your terminal. Chromium opens automatically on your desktop when the sandbox starts.
+You'll need [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) with Display support and access to Codex.
+
+Choose one command below based on how you normally sign in. Both create a sandbox with its own Chromium profile and no project directory mounted. If you already created this sandbox, skip to **Start Codex**.
+
+### Email and password (Classic Login)
+
+```sh
+sbx create codex --name sessionize-review --display --skills off \
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.1.1 \
+  --kit docker.io/olegselajev241/sbx-sessionize:0.1.2
+```
+
+### Google sign-in
+
+Include the [Google sign-in kit](https://hub.docker.com/r/olegselajev241/sbx-google-signin) to allow access to Google Accounts.
 
 ```sh
 sbx create codex --name sessionize-review --display --skills off \
   --kit docker.io/olegselajev241/sbx-chromium-display:2.1.1 \
   --kit docker.io/olegselajev241/sbx-google-signin:0.2.1 \
-  --kit docker.io/olegselajev241/sbx-sessionize:0.1.1
+  --kit docker.io/olegselajev241/sbx-sessionize:0.1.2
+```
 
+### Start Codex
+
+```sh
 sbx run --name sessionize-review
 ```
 
-If you've already created this sandbox, run just the second command.
+Chromium opens automatically on your desktop when the sandbox starts. Codex runs in your terminal.
 
 ## Check your speaker profile
 
-Open https://sessionize.com/login in the sandbox Chromium window. Sign in yourself, choosing Google if that's how you normally sign in. You and Codex share this browser session, so Codex can use the permissions available to your account. Keep passwords and verification codes out of chat.
+Open https://sessionize.com/login in the sandbox Chromium window. Choose Classic Login for email and password, or Google if you added the Google kit. Complete sign-in yourself. You and Codex share this browser session, so Codex can use the permissions available to your account. Keep passwords and verification codes out of chat.
 
 Once you see your speaker dashboard, try this in Codex.
 
@@ -39,6 +57,6 @@ You can also try this example without signing in.
 
 ## If sign-in stalls
 
-Run `sbx policy log sessionize-review --type network` in another terminal on your computer to check for blocked hosts. The Sessionize kit adds `sessionize.com` and `cdn.sessionize.com` to the sandbox network policy. The [Google sign-in kit](https://hub.docker.com/r/olegselajev241/sbx-google-signin) supplies the Google destinations. If a host is blocked, check that it belongs to the sign-in service you chose. Only if you trust it and need it, run `sbx policy allow network --sandbox sessionize-review HOSTNAME:443` with the exact hostname from the log. This gives every process in the sandbox access to that host.
+Run `sbx policy log sessionize-review --type network` in another terminal on your computer to check for blocked hosts. The Sessionize kit adds `sessionize.com` and `cdn.sessionize.com` to the sandbox network policy. Other providers, such as Microsoft or LinkedIn, may need additional network access. If a host is blocked, check that it belongs to the sign-in service you chose. Only if you trust it and need it, run `sbx policy allow network --sandbox sessionize-review HOSTNAME:443` with the exact hostname from the log. This gives every process in the sandbox access to that host.
 
 [Sessionize kit source](https://github.com/shelajev/sessionize-sbx-kit) · [Chromium kit](https://hub.docker.com/r/olegselajev241/sbx-chromium-display)
