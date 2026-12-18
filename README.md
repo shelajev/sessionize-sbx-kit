@@ -6,7 +6,7 @@ Which talks appear on your speaker profile? Have you already written a proposal 
 
 You'll need [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/) with Display support and access to Codex.
 
-Choose one command below based on how you normally sign in. Both create a sandbox with its own Chromium profile and no project directory mounted. If you already created this sandbox, skip to **Start Codex**.
+Use the first command unless you sign in with Google. Both create a sandbox with its own Chromium profile and no project directory mounted. If you already created this sandbox, skip to **Start Codex**.
 
 ### Email and password (Classic Login)
 
@@ -37,7 +37,7 @@ Chromium opens automatically on your desktop when the sandbox starts. Codex runs
 
 ## Check your speaker profile
 
-Open https://sessionize.com/login in the sandbox Chromium window. Choose Classic Login for email and password, or Google if you added the Google kit. Complete sign-in yourself. You and Codex share this browser session, so Codex can use the permissions available to your account. Keep passwords and verification codes out of chat.
+Open https://sessionize.com/login in the sandbox Chromium window. Choose Classic Login for email and password, or select your usual provider. Complete sign-in yourself. The kit asks Codex to read your talks and draft in chat. You share a browser session, so Codex can still use the permissions available to your account. Keep passwords and verification codes out of chat.
 
 Once you see your speaker dashboard, try this in Codex.
 
