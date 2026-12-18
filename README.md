@@ -35,10 +35,10 @@ Give Codex the title of a saved talk and the call for speakers. The kit instruct
 
 You can also try this example without signing in.
 
-> My 45-minute workshop covers browser profiles, network policy and live labs. The call asks for a 20-minute beginner talk, an abstract of at most 40 words and a bio. What should I cut? Give me a title, timed outline, abstract and missing fields. Leave Sessionize unchanged.
+> My 45-minute workshop covers browser profiles, network policy and live labs. The call asks for a 20-minute beginner talk, an abstract of at most 40 words and a bio. What should I cut? Give me a title, timed outline and abstract. List any missing fields I still need to supply. Leave Sessionize unchanged.
 
 ## If sign-in stalls
 
-Run `sbx policy log sessionize-review --type network` on your computer to check for blocked hosts. The Sessionize kit adds `sessionize.com` and `cdn.sessionize.com` to the sandbox network policy. The [Google sign-in kit](https://hub.docker.com/r/olegselajev241/sbx-google-signin) supplies the Google destinations. If a host is blocked, check that it belongs to the sign-in service you chose. Only if you trust it and need it, run `sbx policy allow network --sandbox sessionize-review HOSTNAME:443` with the exact hostname from the log. This gives every process in the sandbox access to that host.
+Run `sbx policy log sessionize-review --type network` in another terminal on your computer to check for blocked hosts. The Sessionize kit adds `sessionize.com` and `cdn.sessionize.com` to the sandbox network policy. The [Google sign-in kit](https://hub.docker.com/r/olegselajev241/sbx-google-signin) supplies the Google destinations. If a host is blocked, check that it belongs to the sign-in service you chose. Only if you trust it and need it, run `sbx policy allow network --sandbox sessionize-review HOSTNAME:443` with the exact hostname from the log. This gives every process in the sandbox access to that host.
 
 [Sessionize kit source](https://github.com/shelajev/sessionize-sbx-kit) · [Chromium kit](https://hub.docker.com/r/olegselajev241/sbx-chromium-display)
