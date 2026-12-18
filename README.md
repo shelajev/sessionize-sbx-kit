@@ -12,7 +12,7 @@ Use the first command unless you sign in with Google. Both create a sandbox with
 
 ```sh
 sbx create codex --name sessionize-review --display --skills off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.1 \
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 \
   --kit docker.io/olegselajev241/sbx-sessionize:0.1.3
 ```
 
@@ -22,8 +22,8 @@ Include the [Google sign-in kit](https://hub.docker.com/r/olegselajev241/sbx-goo
 
 ```sh
 sbx create codex --name sessionize-review --display --skills off \
-  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.1 \
-  --kit docker.io/olegselajev241/sbx-google-signin:0.2.1 \
+  --kit docker.io/olegselajev241/sbx-chromium-display:2.2.5 \
+  --kit docker.io/olegselajev241/sbx-google-signin:0.2.2 \
   --kit docker.io/olegselajev241/sbx-sessionize:0.1.3
 ```
 
