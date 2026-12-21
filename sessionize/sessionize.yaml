@@ -2,9 +2,9 @@
 schemaVersion: "3"
 kind: mixin
 displayName: Sessionize
-description: Access Sessionize speaker profiles, events and proposals in sandbox Chromium.
+description: This sandbox is set up for Sessionize in Chromium. For events and proposals, check the browser first if automation is enabled.
 licenses: [Apache-2.0]
-version: "0.1.4"
+version: "0.1.5"
 requires:
   - chromium
 capabilities:
@@ -14,3 +14,6 @@ capabilities:
         allow:
           - sessionize.com:443
           - cdn.sessionize.com:443
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./context.md
