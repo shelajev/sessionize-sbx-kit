@@ -1,13 +1,12 @@
 # syntax=docker/sandbox-kit:3
 schemaVersion: "3"
 kind: mixin
-displayName: Sessionize talk fit
-description: Adapt an existing talk to one call for speakers. Leave sign-in and submission to the speaker.
+displayName: Sessionize
+description: Access Sessionize speaker profiles, events and proposals in sandbox Chromium.
 licenses: [Apache-2.0]
-version: "0.1.3"
+version: "0.1.4"
 requires:
   - chromium
-  - chrome-devtools-mcp
 capabilities:
   - type: com.docker.sandbox/network-policy@1
     config:
@@ -15,6 +14,3 @@ capabilities:
         allow:
           - sessionize.com:443
           - cdn.sessionize.com:443
-  - type: com.docker.sandbox/agent-context@1
-    config:
-      contentFile: ./context.md
